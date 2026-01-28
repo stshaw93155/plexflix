@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - PLEXFLIX</title>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/hover-card.css">
+    <link rel="stylesheet" href="styles/browse.css">
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="home.html" class="navbar-logo">
+                <i class="ph-fill ph-filmstrip"></i>
+                <span>PLEXFLIX</span>
+            </a>
+
+            <div class="navbar-menu" id="navMenu">
+                <a href="home.html">Home</a>
+                <a href="movies.html" class="active">Movies</a>
+                <a href="tvshows.html">TV Shows</a>
+                <a href="genres.html">Genres</a>
+                <a href="mylist.html">My List</a>
+                <a href="random.html">Random Pick</a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button class="icon-btn" id="searchToggle">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <a href="friends.html" class="icon-btn friends-btn" title="Friends"
+                    style="text-decoration: none; color: inherit;">
+                    <i class="ph ph-users"></i>
+                    <span class="notification-badge" id="friendRequestCount" style="display: none;">0</span>
+                </a>
+
+                <button class="icon-btn notifications-btn" id="notificationsBtn">
+                    <i class="ph ph-bell"></i>
+                    <span class="notification-badge" id="notificationCount" style="display: none;">0</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-avatar">
+                        <img src="https://i.pravatar.cc/150?img=68" alt="Profile">
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="ph ph-user"></i> Profile</a>
+                        <a href="mylist.html"><i class="ph ph-list"></i> My List</a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutBtn"><i class="ph ph-sign-out"></i> Logout</button>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="browse-page">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><i class="ph-fill ph-film-reel"></i> Movies</h1>
+                <button class="filter-toggle-btn" id="filterToggleBtn">
+                    <i class="ph ph-funnel"></i>
+                    Filters
+                </button>
+            </div>
+
+            <div class="browse-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar" id="filtersSidebar">
+                    <div class="filters-header">
+                        <h2><i class="ph-fill ph-funnel"></i> Filters</h2>
+                        <button class="btn-text" id="clearFilters">Clear</button>
+                    </div>
+
+                    <div class="filter-sections-wrapper">
+                        <!-- Sort By -->
+                        <div class="filter-section expanded">
+                            <div class="filter-section-header">
+                                <h3>Sort By</h3>
+                                <i class="ph ph-caret-down"></i>
+                            </div>
+                            <div class="filter-section-content">
+                                <select id="sortBy" class="filter-select-precise">
+                                    <option value="popularity.desc">Most Popular</option>
+                                    <option value="vote_average.desc">Highest Rated</option>
+                                    <option value="release_date.desc">Latest Release</option>
+                                    <option value="revenue.desc">Top Box Office</option>
+                                    <option value="title.asc">Title (A-Z)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Genre (Tags/Chips) -->
+                        <div class="filter-section expanded">
+                            <div class="filter-section-header">
+                                <h3>Genres</h3>
+                                <i class="ph ph-caret-down"></i>
+                            </div>
+                            <div class="filter-section-content">
+                                <div class="genre-tags-container" id="genreTags">
+                                    <!-- Populated by JS -->
+                                    <div class="loading-spinner-sm"></div>
+                                </div>
+                                <select id="genreFilter" style="display:none;"></select>
+                                <!-- Hidden for compatibility -->
+                            </div>
+                        </div>
+
+                        <!-- Release Year -->
+                        <div class="filter-section">
+                            <div class="filter-section-header">
+                                <h3>Release Year</h3>
+                                <i class="ph ph-caret-down"></i>
+                            </div>
+                            <div class="filter-section-content">
+                                <select id="yearFilter" class="filter-select-precise">
+                                    <option value="">All Years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Rating Slider -->
+                        <div class="filter-section expanded">
+                            <div class="filter-section-header">
+                                <h3>Rating</h3>
+                                <i class="ph ph-caret-down"></i>
+                            </div>
+                            <div class="filter-section-content">
+                                <div class="rating-slider-container">
+                                    <div class="range-header">
+                                        <span>Min Score</span>
+                                        <span class="range-value-pill"><span id="ratingValue">0</span></span>
+                                    </div>
+                                    <input type="range" id="ratingFilter" min="0" max="10" step="0.5" value="0"
+                                        class="filter-range">
+                                    <div class="range-labels">
+                                        <span>0</span>
+                                        <span>5</span>
+                                        <span>10</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary full-width" id="applyFilters">
+                        Show Results
+                    </button>
+                </aside>
+
+                <!-- Content Grid -->
+                <div class="content-area">
+                    <div class="results-info">
+                        <span id="resultsCount">Loading...</span>
+                    </div>
+
+                    <div class="content-grid" id="contentGrid">
+                        <!-- Loading skeleton -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="scripts/navbar.js"></script>
+    <script type="module" src="scripts/movies.js"></script>
+</body>
+
+</html>

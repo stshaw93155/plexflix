@@ -1,0 +1,507 @@
+/* ============================================
+   PLEXFLIX - Random Movie Suggestion Page
+   ============================================ */
+
+.random-page {
+    background: var(--bg-primary);
+    min-height: 100vh;
+    padding-top: var(--navbar-height);
+}
+
+.random-container {
+    width: 100%;
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+/* ============================================
+   Filter Section
+   ============================================ */
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--navbar-height));
+    padding: var(--space-8) var(--space-6);
+    background: radial-gradient(ellipse at top, rgba(230, 57, 70, 0.15), transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(69, 123, 157, 0.15), transparent 50%);
+}
+
+.filter-content {
+    max-width: 600px;
+    width: 100%;
+    animation: fadeInUp 0.6s var(--ease-out);
+}
+
+.page-title {
+    font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+    font-weight: var(--font-bold);
+    margin-bottom: var(--space-4);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.page-title i {
+    font-size: 1.2em;
+    color: var(--color-primary);
+}
+
+.page-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: var(--space-12);
+    line-height: var(--leading-relaxed);
+}
+
+/* Form Styling */
+.random-form {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-2xl);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.form-group label i {
+    color: var(--color-primary);
+    font-size: 1.2em;
+}
+
+.form-group select {
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-tertiary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    transition: var(--transition-base);
+    cursor: pointer;
+}
+
+.form-group select:hover {
+    border-color: var(--color-primary);
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: var(--bg-secondary);
+}
+
+/* Rating Slider */
+.rating-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(to right,
+            var(--color-gray-700) 0%,
+            var(--color-primary) 100%);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.rating-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    transition: var(--transition-base);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2);
+}
+
+.rating-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 6px rgba(230, 57, 70, 0.3);
+}
+
+.rating-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-base);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2);
+}
+
+.rating-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 6px rgba(230, 57, 70, 0.3);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+#rating-value {
+    color: var(--color-primary);
+    font-weight: var(--font-bold);
+}
+
+/* Submit Button */
+.btn-large {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-weight: var(--font-semibold);
+}
+
+/* ============================================
+   Shuffle Animation Section
+   ============================================ */
+
+.shuffle-section {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shuffle-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-2);
+    padding: var(--space-4);
+    overflow: hidden;
+}
+
+.shuffle-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    opacity: 0.3;
+    animation: posterPulse 0.3s infinite alternate;
+}
+
+.shuffle-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.shuffle-text {
+    background: var(--bg-elevated);
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.shuffle-text i {
+    font-size: 4rem;
+    color: var(--color-primary);
+    animation: spin 1s linear infinite;
+}
+
+.shuffle-text h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+}
+
+@keyframes posterPulse {
+    from {
+        opacity: 0.2;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Result Section
+   ============================================ */
+
+.result-section {
+    min-height: calc(100vh - var(--navbar-height));
+    padding: var(--space-12) var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.6s var(--ease-out);
+}
+
+.result-content {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.result-header h2 {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.result-header i {
+    color: var(--color-success);
+    font-size: 1.2em;
+}
+
+.result-card {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: var(--space-8);
+    background: var(--bg-elevated);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-2xl);
+    animation: scaleIn 0.5s var(--ease-out);
+}
+
+.result-poster {
+    position: relative;
+    overflow: hidden;
+}
+
+.result-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.result-details {
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.result-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+}
+
+.result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+}
+
+.result-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.result-meta i {
+    color: var(--color-primary);
+}
+
+.result-overview {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+}
+
+.result-actions {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: auto;
+}
+
+.result-actions .btn-large {
+    flex: 1;
+    width: auto;
+}
+
+/* Restart Button */
+.btn-restart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin: var(--space-8) auto 0;
+    padding: var(--space-4) var(--space-8);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: var(--text-primary);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.btn-restart:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1023px) {
+    .result-card {
+        grid-template-columns: 1fr;
+    }
+
+    .result-poster {
+        height: 500px;
+    }
+
+    .shuffle-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .random-form {
+        padding: var(--space-6);
+    }
+
+    .page-title {
+        font-size: var(--text-2xl);
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .result-title {
+        font-size: var(--text-2xl);
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .shuffle-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+
+    .shuffle-grid img {
+        height: 120px;
+    }
+
+    .result-poster {
+        height: 400px;
+    }
+}

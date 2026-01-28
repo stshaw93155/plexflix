@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Pick - PLEXFLIX</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/random.css">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body class="random-page">
+    <!-- Navigation will be injected here -->
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="home.html" class="navbar-logo">
+                <i class="ph-fill ph-filmstrip"></i>
+                <span>PLEXFLIX</span>
+            </a>
+
+            <div class="navbar-menu" id="navMenu">
+                <a href="home.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="tvshows.html">TV Shows</a>
+                <a href="genres.html">Genres</a>
+                <a href="mylist.html">My List</a>
+                <a href="random.html" class="active">Random Pick</a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button class="icon-btn" id="searchToggle">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <a href="friends.html" class="icon-btn friends-btn" title="Friends"
+                    style="text-decoration: none; color: inherit;">
+                    <i class="ph ph-users"></i>
+                    <span class="notification-badge" id="friendRequestCount" style="display: none;">0</span>
+                </a>
+
+                <button class="icon-btn notifications-btn" id="notificationsBtn">
+                    <i class="ph ph-bell"></i>
+                    <span class="notification-badge" id="notificationCount" style="display: none;">0</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-avatar">
+                        <i class="ph-fill ph-user-circle"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="ph ph-user"></i> Profile</a>
+                        <a href="mylist.html"><i class="ph ph-list"></i> My List</a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutBtn"><i class="ph ph-sign-out"></i> Logout</button>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="random-container">
+        <!-- Filter Form Section -->
+        <section id="filter-section" class="filter-section">
+            <div class="filter-content">
+                <h1 class="page-title">
+                    <i class="ph ph-shuffle"></i>
+                    What Should I Watch?
+                </h1>
+                <p class="page-subtitle">Let us pick the perfect movie for you based on your preferences</p>
+
+                <form id="random-form" class="random-form">
+                    <div class="form-grid">
+                        <!-- Genre Filter -->
+                        <div class="form-group">
+                            <label for="genre-select">
+                                <i class="ph ph-film-slate"></i>
+                                Genre
+                            </label>
+                            <select id="genre-select" name="genre">
+                                <option value="">All Genres</option>
+                                <!-- Will be populated via JavaScript -->
+                            </select>
+                        </div>
+
+                        <!-- Age Rating Filter -->
+                        <div class="form-group">
+                            <label for="certification-select">
+                                <i class="ph ph-users-three"></i>
+                                Age Rating
+                            </label>
+                            <select id="certification-select" name="certification">
+                                <option value="">All Ages</option>
+                                <option value="G">G - General Audiences</option>
+                                <option value="PG">PG - Parental Guidance</option>
+                                <option value="PG-13">PG-13 - Parents Strongly Cautioned</option>
+                                <option value="R">R - Restricted</option>
+                                <option value="NC-17">NC-17 - Adults Only</option>
+                            </select>
+                        </div>
+
+                        <!-- Year Filter -->
+                        <div class="form-group">
+                            <label for="year-select">
+                                <i class="ph ph-calendar"></i>
+                                Release Year
+                            </label>
+                            <select id="year-select" name="year">
+                                <option value="">Any Year</option>
+                                <!-- Will be populated via JavaScript -->
+                            </select>
+                        </div>
+
+                        <!-- Rating Filter -->
+                        <div class="form-group full-width">
+                            <label for="rating-slider">
+                                <i class="ph ph-star"></i>
+                                Minimum Rating: <span id="rating-value">0</span>
+                            </label>
+                            <input type="range" id="rating-slider" name="rating" min="0" max="10" step="0.5" value="0"
+                                class="rating-slider">
+                            <div class="slider-labels">
+                                <span>0</span>
+                                <span>5</span>
+                                <span>10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large">
+                        <i class="ph ph-magic-wand"></i>
+                        Get Random Suggestion
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Shuffle Animation Section -->
+        <section id="shuffle-section" class="shuffle-section hidden">
+            <div class="shuffle-grid" id="shuffle-grid">
+                <!-- Poster images will be dynamically inserted -->
+            </div>
+            <div class="shuffle-overlay">
+                <div class="shuffle-text">
+                    <i class="ph ph-spinner"></i>
+                    <h2>Finding your perfect movie...</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="result-section" class="result-section hidden">
+            <div class="result-content">
+                <div class="result-header">
+                    <h2>
+                        <i class="ph ph-check-circle"></i>
+                        We Found Your Match!
+                    </h2>
+                </div>
+
+                <div class="result-card" id="result-card">
+                    <div class="result-poster">
+                        <img id="result-image" src="" alt="Movie Poster">
+                    </div>
+
+                    <div class="result-details">
+                        <h1 id="result-title" class="result-title"></h1>
+
+                        <div class="result-meta" id="result-meta">
+                            <!-- Meta info will be inserted here -->
+                        </div>
+
+                        <p id="result-overview" class="result-overview"></p>
+
+                        <div class="result-actions">
+                            <button id="play-btn" class="btn-primary btn-large">
+                                <i class="ph ph-play"></i>
+                                Watch Now
+                            </button>
+                            <button id="add-list-btn" class="btn-secondary btn-large">
+                                <i class="ph ph-plus"></i>
+                                Add to My List
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="restart-btn" class="btn-restart">
+                    <i class="ph ph-arrow-counter-clockwise"></i>
+                    Try Another Movie
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="scripts/navbar.js"></script>
+    <script type="module" src="scripts/random.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,495 @@
+/* ============================================
+   PLEXFLIX - Home Page (Post-Login)
+   ============================================ */
+
+.home-page {
+    min-height: 100vh;
+    padding-top: var(--navbar-height);
+    background: var(--bg-primary);
+}
+
+/* Hero Slider */
+.hero-slider {
+    position: relative;
+    height: 80vh;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--duration-slowest) var(--ease-in-out);
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.hero-slide-media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.hero-slide-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1s ease;
+}
+
+.hero-video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 1;
+    pointer-events: none;
+    /* Allow clicks to pass if video is just bg */
+}
+
+.hero-video-container.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hero-video-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.5);
+    /* slight zoom to hide letterboxing if any */
+}
+
+.hero-slide-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-16) var(--space-8);
+    background: var(--gradient-hero);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.hero-poster-wrapper {
+    width: 150px;
+    margin-bottom: var(--space-4);
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 0.5s forwards;
+    /* Optional: To resemble the user's drawing more mostly if they wanted it 'boxed' */
+    /* border: 2px solid var(--color-primary); */
+}
+
+.hero-mini-poster {
+    width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+.hero-slide-content h2 {
+    font-size: clamp(var(--text-4xl), 4vw, var(--text-6xl));
+    margin-bottom: var(--space-4);
+    max-width: 800px;
+}
+
+.hero-meta {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+}
+
+.hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.hero-description {
+    max-width: 600px;
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.hero-btn {
+    padding: var(--space-3) var(--space-8);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.btn-play {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-play:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.05);
+}
+
+.btn-info {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: var(--text-primary);
+}
+
+.btn-info:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.btn-list {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: var(--text-primary);
+    padding: var(--space-3);
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+}
+
+.btn-list:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* Slider Indicators */
+.slider-indicators {
+    position: absolute;
+    bottom: var(--space-8);
+    right: 50%;
+    transform: translateX(50%);
+    display: flex;
+    gap: var(--space-2);
+    z-index: 3;
+}
+
+/* Volume Control */
+.hero-volume-btn {
+    position: absolute;
+    bottom: 25%;
+    /* Aligned with text roughly or slightly above bottom v-align */
+    right: 60px;
+    /* Right margin */
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    /* Transparent aesthetic */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.hero-volume-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.indicator {
+    width: 40px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.indicator.active {
+    background: var(--color-primary);
+}
+
+/* Hero Arrows */
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.hero-slider:hover .hero-arrow {
+    opacity: 1;
+}
+
+.hero-arrow:hover {
+    background: rgba(229, 9, 20, 0.8);
+    /* Primary Color */
+    transform: translateY(-50%) scale(1.1);
+}
+
+.hero-prev {
+    left: 20px;
+}
+
+.hero-next {
+    right: 20px;
+}
+
+/* Content Rows */
+.content-section {
+    padding: var(--space-12) 0;
+}
+
+.content-row {
+    margin-bottom: var(--space-16);
+}
+
+.row-header {
+    padding: 0 var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+.row-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+}
+
+.row-container {
+    position: relative;
+}
+
+.row-scroll {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: var(--space-4) var(--space-6);
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    /* Prevent wrapping */
+}
+
+.row-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Arrow Navigation */
+.row-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    color: var(--text-primary);
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-2xl);
+    cursor: pointer;
+    opacity: 0;
+    transition: var(--transition-base);
+    z-index: 100000;
+    /* Higher than hover card portal */
+}
+
+.row-arrow.hidden-arrow {
+    opacity: 0 !important;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.row-container:hover .row-arrow,
+.row-container.row-active .row-arrow {
+    opacity: 1;
+}
+
+.row-arrow-left {
+    left: var(--space-2);
+}
+
+.row-arrow-right {
+    right: var(--space-2);
+}
+
+.row-arrow:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 1023px) {
+    .hero-slider {
+        height: 60vh;
+    }
+
+    .row-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-slider {
+        height: 50vh;
+    }
+
+    .hero-slide-content {
+        padding: var(--space-8) var(--space-4);
+    }
+
+    .hero-actions {
+        gap: var(--space-3);
+    }
+
+    .hero-btn {
+        padding: var(--space-2) var(--space-5);
+        font-size: var(--text-base);
+    }
+}
+
+/* Genre Explorer Section */
+.genre-explorer-section {
+    padding: var(--space-12) 0;
+    /* Ensuring it sits nicely */
+}
+
+.genre-explorer-container {
+    display: flex;
+    gap: var(--space-8);
+    padding: 0 var(--space-6);
+    height: 600px;
+    /* Fixed height as requested */
+}
+
+.genre-menu {
+    width: 250px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-right: var(--space-4);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.genre-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.genre-menu::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+    border-radius: 4px;
+}
+
+.genre-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    text-align: left;
+    padding: var(--space-4) var(--space-6);
+    cursor: pointer;
+    font-size: var(--text-lg);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+}
+
+.genre-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    transform: translateX(5px);
+}
+
+.genre-btn.active {
+    background: rgba(229, 9, 20, 0.1);
+    /* Subtle brand tint */
+    color: var(--color-primary);
+    font-weight: bold;
+    border-left: 3px solid var(--color-primary);
+}
+
+.genre-content-panel {
+    flex: 1;
+    overflow-y: auto;
+    transition: opacity 0.2s ease;
+}
+
+/* Custom Grid for Panel (skipping generic content-grid to fit inside panel) */
+.genre-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-6);
+    padding-bottom: var(--space-6);
+}
+
+/* Ensure cards inside validly size */
+.genre-preview-grid .content-card {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .genre-explorer-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .genre-menu {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: var(--space-4);
+    }
+
+    .genre-btn {
+        white-space: nowrap;
+    }
+}

@@ -1,0 +1,163 @@
+/**
+ * PLEXFLIX - Genres Page Styles
+ */
+
+.genres-page {
+    min-height: 100vh;
+    padding: 120px 0 80px;
+    background: var(--color-background);
+}
+
+.genre-section {
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.section-title i {
+    color: var(--color-primary);
+}
+
+/* Bento Grid */
+.genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    grid-auto-flow: dense;
+    /* Crucial for Bento layout packing */
+}
+
+/* Span Classes for Bento Layout */
+.span-2x1 {
+    grid-column: span 2;
+}
+
+.span-1x2 {
+    grid-row: span 2;
+}
+
+.span-2x2 {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.genre-card {
+    position: relative;
+    height: 100%;
+    min-height: 160px;
+    /* Base height */
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.genre-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(229, 9, 20, 0.4);
+    z-index: 2;
+    /* Bring on top on hover */
+}
+
+/* Genre Background */
+.genre-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--color-surface);
+    transition: transform 0.3s ease;
+}
+
+.genre-card:hover .genre-background {
+    transform: scale(1.1);
+}
+
+.genre-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradient overlay for text readability */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 80%);
+    pointer-events: none;
+}
+
+.genre-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 24px;
+}
+
+.genre-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+/* Adjust font sizes for larger boxes */
+.span-2x2 .genre-content h3 {
+    font-size: 2rem;
+}
+
+.genre-content i {
+    font-size: 1.8rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.genre-card:hover .genre-content i {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .genres-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+    }
+
+    /* Reset spans on mobile for simpler layout */
+    .span-2x1,
+    .span-1x2,
+    .span-2x2 {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+    }
+
+    .genre-card {
+        min-height: 120px;
+    }
+
+    .genre-content {
+        padding: 16px;
+    }
+
+    .genre-content h3 {
+        font-size: 1.1rem !important;
+    }
+
+    .genre-content i {
+        display: none;
+    }
+}

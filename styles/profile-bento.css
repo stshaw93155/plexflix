@@ -1,0 +1,321 @@
+/* Bento Grid Layout */
+.profile-page {
+    padding-top: var(--navbar-height);
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    padding-bottom: 4rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(180px, auto);
+    gap: 1.5rem;
+}
+
+/* Bento Item Base */
+.bento-item {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.bento-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+    z-index: 2;
+}
+
+/* Spanning Helpers */
+.col-span-1 {
+    grid-column: span 1;
+}
+
+.col-span-2 {
+    grid-column: span 2;
+}
+
+.col-span-3 {
+    grid-column: span 3;
+}
+
+.col-span-4 {
+    grid-column: span 4;
+}
+
+.row-span-1 {
+    grid-row: span 1;
+}
+
+.row-span-2 {
+    grid-row: span 2;
+}
+
+/* 1. Hero Profile (Top Left, 2x2) */
+.bento-hero {
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, #1a1a1a 100%);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.bento-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, var(--primary), transparent);
+    opacity: 0.1;
+}
+
+.hero-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--bg-primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1rem;
+    object-fit: cover;
+}
+
+.hero-info h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.hero-info p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(229, 9, 20, 0.2);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+/* 2. Stats (1x1) */
+.stat-card {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 3. My List Preview (2x1) */
+.list-preview-card {
+    justify-content: flex-start;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-grid {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.mini-poster {
+    width: 80px;
+    height: 120px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.mini-poster:hover {
+    transform: scale(1.1);
+}
+
+.empty-list-msg {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* 4. Plan Info (1x1) */
+.plan-card {
+    background: linear-gradient(135deg, #1f1f1f 0%, #000 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.plan-name {
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: -webkit-linear-gradient(45deg, #e50914, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.plan-detail {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 1.5rem;
+}
+
+.plan-price {
+    font-size: 1.25rem;
+    color: white;
+    font-weight: bold;
+}
+
+/* 5. Social Hub */
+.social-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.social-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.social-val {
+    color: white;
+    font-weight: 600;
+}
+
+/* 6. Genre Graph (Visual Mock) */
+.genre-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 1rem;
+}
+
+.genre-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.genre-name {
+    width: 60px;
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+.bar-track {
+    flex: 1;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+/* 7. Settings (Grid) */
+.settings-grid-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    height: 100%;
+}
+
+.setting-tile {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: none;
+    color: white;
+}
+
+.setting-tile:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.setting-tile i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .bento-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bento-hero,
+    .col-span-2,
+    .row-span-2 {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}

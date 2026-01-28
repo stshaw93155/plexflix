@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My List - PLEXFLIX</title>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/Navbar.css">
+    <link rel="stylesheet" href="styles/hover-card.css">
+    <link rel="stylesheet" href="styles/mylist.css">
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="home.html" class="navbar-logo">
+                <i class="ph-fill ph-filmstrip"></i>
+                <span>PLEXFLIX</span>
+            </a>
+
+            <div class="navbar-menu" id="navMenu">
+                <a href="home.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="tvshows.html">TV Shows</a>
+                <a href="genres.html">Genres</a>
+                <a href="mylist.html" class="active">My List</a>
+                <a href="random.html">Random Pick</a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button class="icon-btn" id="searchToggle">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <a href="friends.html" class="icon-btn friends-btn" title="Friends"
+                    style="text-decoration: none; color: inherit;">
+                    <i class="ph ph-users"></i>
+                    <span class="notification-badge" id="friendRequestCount" style="display: none;">0</span>
+                </a>
+
+                <button class="icon-btn notifications-btn" id="notificationsBtn">
+                    <i class="ph ph-bell"></i>
+                    <span class="notification-badge" id="notificationCount" style="display: none;">0</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-avatar">
+                        <i class="ph-fill ph-user-circle"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html">
+                            <i class="ph ph-user"></i>
+                            Profile
+                        </a>
+                        <a href="mylist.html">
+                            <i class="ph ph-list"></i>
+                            My List
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutBtn">
+                            <i class="ph ph-sign-out"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileToggle">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="mylist-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>
+                    <i class="ph-fill ph-heart"></i>
+                    My List
+                </h1>
+                <p class="subtitle" id="itemCount">0 titles</p>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid" id="contentGrid">
+                <!-- Items will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="ph-fill ph-heart-break"></i>
+                <h2>Your list is empty</h2>
+                <p>Add movies and TV shows to your list to watch them later</p>
+                <a href="home.html" class="btn btn-primary">Browse Content</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="scripts/navbar.js"></script>
+    <script type="module" src="scripts/mylist.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TestSprite Runner</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #111;
+            color: #eee;
+            padding: 20px;
+        }
+
+        .pass {
+            color: #46d369;
+        }
+
+        .fail {
+            color: #f44336;
+        }
+
+        .summary {
+            margin-top: 20px;
+            font-size: 1.2em;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+
+        .test-group {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+    </style>
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <h1>TestSprite Execution Report</h1>
+    <div id="results">Running tests...</div>
+
+    <script type="module">
+        import { runAllTests } from './scripts/tests/TestSprite.js';
+
+        // Mocking some DOM elements needed for component tests
+        document.body.insertAdjacentHTML('beforeend', `
+            <div id="heroSlider"></div>
+            <div id="hoverCardPortal"></div>
+            <div id="mainSearchInput"></div>
+            <div id="resultsGrid"></div>
+            <div class="toast-container"></div>
+        `);
+
+        runAllTests().then(results => {
+            const container = document.getElementById('results');
+            container.innerHTML = '';
+
+            let passed = 0;
+            let failed = 0;
+
+            results.forEach(group => {
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'test-group';
+                groupDiv.innerHTML = `<h2>${group.name}</h2>`;
+
+                group.tests.forEach(test => {
+                    const div = document.createElement('div');
+                    div.className = test.success ? 'pass' : 'fail';
+                    div.textContent = `${test.success ? '✅' : '❌'} ${test.desc} ${test.error ? '- ' + test.error : ''}`;
+                    groupDiv.appendChild(div);
+                    test.success ? passed++ : failed++;
+                });
+
+                container.appendChild(groupDiv);
+            });
+
+            const summary = document.createElement('div');
+            summary.className = 'summary';
+            summary.innerHTML = `
+                Total: ${passed + failed}<br>
+                Passed: <span class="pass">${passed}</span><br>
+                Failed: <span class="fail">${failed}</span>
+            `;
+            container.appendChild(summary);
+
+            // Expose for browser automation
+            window.TEST_RESULTS = { passed, failed, results };
+        });
+    </script>
+</body>
+
+</html>

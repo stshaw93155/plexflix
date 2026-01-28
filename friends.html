@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends - PLEXFLIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/social.css">
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Navigation (Same as home) -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="home.html" class="navbar-logo">PLEXFLIX</a>
+            <div class="navbar-menu" id="navMenu">
+                <a href="home.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="tvshows.html">TV Shows</a>
+                <a href="genres.html">Genres</a>
+                <a href="random.html">Random Pick</a>
+            </div>
+            <div class="navbar-actions">
+                <div class="navbar-search" id="searchContainer">
+                    <button class="search-toggle" id="searchToggle"><i class="ph ph-magnifying-glass"></i></button>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search...">
+                </div>
+                <a href="friends.html" class="btn-icon friends-btn active" title="Friends">
+                    <i class="ph ph-users"></i>
+                    <span class="notification-badge" id="friendRequestCount">0</span>
+                </a>
+                <button class="btn-icon notifications-btn" id="notificationsBtn">
+                    <i class="ph ph-bell"></i>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </button>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-avatar"><img src="https://i.pravatar.cc/150?img=68" alt="Profile"></div>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="ph ph-user"></i> Profile</a>
+                        <a href="mylist.html"><i class="ph ph-heart"></i> My List</a>
+                        <button id="logoutBtn"><i class="ph ph-sign-out"></i> Logout</button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileToggle"><i class="ph ph-list"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="social-page">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Social Hub</h1>
+                <p>Connect with friends and share your favorite movies</p>
+            </div>
+        </div>
+
+        <div class="social-tabs">
+            <button class="social-tab active" data-tab="friends">My Friends</button>
+            <button class="social-tab" data-tab="requests">Requests</button>
+            <button class="social-tab" data-tab="search">Find People</button>
+        </div>
+
+        <div id="friendsTab" class="tab-content active">
+            <div class="section-title">Online Friends</div>
+            <div class="friends-grid" id="onlineFriendsList">
+                <!-- Populated via JS -->
+            </div>
+
+            <div class="section-title">All Friends</div>
+            <div class="friends-grid" id="allFriendsList">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+
+        <div id="requestsTab" class="tab-content" style="display: none;">
+            <div class="section-title">Friend Requests</div>
+            <div class="friends-grid" id="requestsList">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+
+        <div id="searchTab" class="tab-content" style="display: none;">
+            <div class="search-container" style="padding: 0 4rem; margin-bottom: 2rem;">
+                <input type="text" id="userSearchInput" class="search-input" placeholder="Search for people..."
+                    style="width: 100%; max-width: 500px; background: var(--surface-color);">
+            </div>
+            <div class="friends-grid" id="searchResults">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="scripts/navbar.js"></script>
+    <script type="module" src="scripts/friends.js"></script>
+</body>
+
+</html>

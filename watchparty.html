@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Party - PLEXFLIX</title>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/watchparty.css">
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="home.html" class="navbar-logo">
+                <i class="ph-fill ph-filmstrip"></i>
+                <span>PLEXFLIX</span>
+            </a>
+
+            <div class="navbar-menu" id="navMenu">
+                <a href="home.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="tvshows.html">TV Shows</a>
+                <a href="genres.html">Genres</a>
+                <a href="mylist.html">My List</a>
+                <a href="random.html">Random Pick</a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button class="icon-btn" id="searchToggle">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <a href="friends.html" class="icon-btn friends-btn" title="Friends"
+                    style="text-decoration: none; color: inherit;">
+                    <i class="ph ph-users"></i>
+                    <span class="notification-badge" id="friendRequestCount" style="display: none;">0</span>
+                </a>
+
+                <button class="icon-btn notifications-btn" id="notificationsBtn">
+                    <i class="ph ph-bell"></i>
+                    <span class="notification-badge" id="notificationCount" style="display: none;">0</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-avatar">
+                        <i class="ph-fill ph-user-circle"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="ph ph-user"></i> Profile</a>
+                        <a href="mylist.html"><i class="ph ph-list"></i> My List</a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutBtn"><i class="ph ph-sign-out"></i> Logout</button>
+                    </div>
+                </div>
+
+                <button class="icon-btn mobile-toggle" id="mobileToggle">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="watch-party-container">
+        <!-- Video Player Area -->
+        <div class="video-area">
+            <div class="video-player-wrapper">
+                <div class="video-placeholder" id="videoPlayer">
+                    <img id="videoPoster" src="" alt="Movie Poster" class="video-backdrop">
+                    <div class="play-overlay" id="playOverlay">
+                        <button class="big-play-btn" id="startPartyBtn">
+                            <i class="ph-fill ph-play"></i>
+                        </button>
+                        <p>Start Watch Party</p>
+                    </div>
+
+                    <!-- Simualted Controls -->
+                    <div class="video-controls-overlay" id="videoControls">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="controls-row">
+                            <div class="controls-left">
+                                <button class="control-btn" id="playPauseBtn"><i class="ph-fill ph-play"></i></button>
+                                <span class="time-display">0:00 / 2:14:32</span>
+                            </div>
+                            <div class="controls-right">
+                                <button class="control-btn"><i class="ph ph-speaker-high"></i></button>
+                                <button class="control-btn"><i class="ph ph-corners-out"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-info">
+                <h1 id="movieTitle">Loading Title...</h1>
+                <div class="meta-tags">
+                    <span class="tag">HD</span>
+                    <span class="tag">5.1</span>
+                    <span class="tag rating">PG-13</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Sidebar -->
+        <aside class="party-sidebar">
+            <!-- Tabs -->
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="chat">Chat</button>
+                <button class="tab-btn" data-tab="participants">People <span id="participantCount"
+                        class="badge">1</span></button>
+            </div>
+
+            <!-- Chat Tab -->
+            <div class="sidebar-content active" id="chatTab">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-system-message">Welcome to the Watch Party! Invite friends to start watching
+                        together.</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Say something...">
+                    <button class="send-btn" id="sendMessageBtn"><i class="ph-fill ph-paper-plane-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Participants Tab -->
+            <div class="sidebar-content" id="participantsTab" style="display: none;">
+                <div class="invite-section">
+                    <button class="btn btn-primary full-width" id="inviteFriendsBtn">
+                        <i class="ph ph-user-plus"></i> Invite Friends
+                    </button>
+                </div>
+
+                <h3 class="section-heading">Watching Now</h3>
+                <div class="participants-list" id="participantsList">
+                    <!-- My User -->
+                    <div class="participant-item">
+                        <div class="participant-avatar">
+                            <i class="ph-fill ph-user-circle"></i>
+                            <div class="status-dot online"></div>
+                        </div>
+                        <div class="participant-info">
+                            <span class="participant-name">You</span>
+                            <span class="participant-role">Host</span>
+                        </div>
+                        <div class="participant-media">
+                            <i class="ph-fill ph-microphone-slash"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice/Video Controls -->
+            <div class="voice-controls">
+                <button class="voice-btn" id="micBtn"><i class="ph-fill ph-microphone-slash"></i></button>
+                <button class="voice-btn" id="cameraBtn"><i class="ph-fill ph-video-camera-slash"></i></button>
+                <button class="voice-btn danger" id="leaveBtn"><i class="ph-fill ph-phone-disconnect"></i></button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Invite Modal -->
+    <div class="modal-overlay" id="inviteModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Invite Friends</h2>
+                <button class="close-btn" id="closeInviteModal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search friends..." id="inviteSearch">
+                </div>
+                <div class="friends-list-select" id="inviteList">
+                    <!-- Friends loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="sendInvitesBtn">Send Invites</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="scripts/navbar.js"></script>
+    <script type="module" src="scripts/watchparty.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+/* Settings Modal Styles */
+.settings-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 200000;
+    /* Extremely high, above everthing else */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.settings-modal-backdrop.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.settings-modal {
+    width: 800px;
+    height: 600px;
+    background-color: #141414;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-modal-backdrop.visible .settings-modal {
+    transform: scale(1);
+}
+
+/* Sidebar */
+.settings-sidebar {
+    width: 250px;
+    background-color: #000;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-sidebar-header {
+    padding: 0 2rem 2rem 2rem;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.settings-nav {
+    display: flex;
+    flex-direction: column;
+    /* gap: 4px; */
+}
+
+.settings-nav-item {
+    padding: 1rem 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    border-left: 3px solid transparent;
+}
+
+.settings-nav-item:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.settings-nav-item.active {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: var(--primary);
+    font-weight: 500;
+}
+
+/* Content Area */
+.settings-content {
+    flex: 1;
+    padding: 3rem;
+    overflow-y: auto;
+    position: relative;
+    background: #141414;
+}
+
+.settings-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.settings-section.active {
+    display: block;
+}
+
+.settings-section-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+}
+
+.settings-section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.settings-section-desc {
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.settings-group {
+    margin-bottom: 2rem;
+}
+
+.settings-label {
+    display: block;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.settings-input {
+    width: 100%;
+    background: #333;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0.8rem;
+    color: white;
+    font-size: 1rem;
+}
+
+.settings-input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+/* Toggle Switch */
+.settings-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.toggle-info h4 {
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.toggle-info p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.toggle-switch {
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    background-color: #333;
+    border-radius: 28px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+}
+
+.toggle-switch.active {
+    background-color: var(--primary);
+}
+
+.toggle-switch.active::after {
+    transform: translateX(22px);
+}
+
+/* Close Button */
+.settings-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.settings-close:hover {
+    color: white;
+}

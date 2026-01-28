@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - PLEXFLIX</title>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/profile-bento.css">
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Navbar (preserved) -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="home.html" class="navbar-logo">
+                <i class="ph-fill ph-filmstrip"></i>
+                <span>PLEXFLIX</span>
+            </a>
+
+            <div class="navbar-menu" id="navMenu">
+                <a href="home.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="tvshows.html">TV Shows</a>
+                <a href="genres.html">Genres</a>
+                <a href="mylist.html">My List</a>
+                <a href="random.html">Random Pick</a>
+            </div>
+
+            <div class="navbar-actions">
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button class="icon-btn" id="searchToggle">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <a href="friends.html" class="icon-btn friends-btn" title="Friends"
+                    style="text-decoration: none; color: inherit;">
+                    <i class="ph ph-users"></i>
+                    <span class="notification-badge" id="friendRequestCount" style="display: none;">0</span>
+                </a>
+
+                <button class="icon-btn notifications-btn" id="notificationsBtn">
+                    <i class="ph ph-bell"></i>
+                    <span class="notification-badge" id="notificationCount" style="display: none;">0</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-avatar">
+                        <i class="ph-fill ph-user-circle"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="ph ph-user"></i> Profile</a>
+                        <a href="mylist.html"><i class="ph ph-list"></i> My List</a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutBtn"><i class="ph ph-sign-out"></i> Logout</button>
+                    </div>
+                </div>
+
+                <button class="icon-btn mobile-toggle" id="mobileToggle">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="profile-page">
+        <div class="container">
+            <div class="bento-grid">
+
+                <!-- 1. Hero Profile (2x2) -->
+                <div class="bento-item bento-hero col-span-2 row-span-2">
+                    <img src="" alt="Avatar" class="hero-avatar" id="heroAvatar">
+                    <div class="hero-info">
+                        <h1 id="heroName">Loading...</h1>
+                        <p id="heroEmail">...</p>
+                        <div class="hero-badge"><i class="ph-fill ph-star"></i> Pro Member</div>
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn btn-secondary" id="editProfileBtn">Edit Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Stat: Movies Watched -->
+                <div class="bento-item stat-card">
+                    <div class="stat-number" id="statMovies">142</div>
+                    <div class="stat-label">Movies Watched</div>
+                </div>
+
+                <!-- 3. Stat: Hours Streamed -->
+                <div class="bento-item stat-card">
+                    <div class="stat-number" id="statHours">487</div>
+                    <div class="stat-label">Hours Streamed</div>
+                </div>
+
+                <!-- 4. Plan Info -->
+                <div class="bento-item plan-card">
+                    <div class="card-header">
+                        <span class="card-title"><i class="ph ph-crown"></i> Plan</span>
+                    </div>
+                    <div class="plan-name">Ultra 4K + HDR</div>
+                    <div class="plan-detail">Next billing: Feb 28, 2026</div>
+                    <div class="plan-price">$19.99 / mo</div>
+                </div>
+
+                <!-- 5. Genre DNA -->
+                <div class="bento-item">
+                    <div class="card-header">
+                        <span class="card-title"><i class="ph ph-chart-pie-slice"></i> Taste Profile</span>
+                    </div>
+                    <div class="genre-bars">
+                        <!-- Mocked Data -->
+                        <div class="genre-bar-row">
+                            <span class="genre-name">Sci-Fi</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="genre-bar-row">
+                            <span class="genre-name">Action</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="genre-bar-row">
+                            <span class="genre-name">Anime</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. My List Preview (2x1) -->
+                <div class="bento-item col-span-2 list-preview-card">
+                    <div class="card-header">
+                        <span class="card-title"><i class="ph ph-heart"></i> Just Added</span>
+                        <a href="mylist.html" class="btn-glass"
+                            style="font-size: 0.8rem; padding: 4px 12px; border-radius:12px;">View All</a>
+                    </div>
+                    <div class="preview-grid" id="listPreviewGrid">
+                        <!-- Populated by JS -->
+                        <div class="empty-list-msg">Your list is empty.</div>
+                    </div>
+                </div>
+
+                <!-- 7. Social Hub -->
+                <div class="bento-item">
+                    <div class="card-header">
+                        <span class="card-title"><i class="ph ph-users"></i> Community</span>
+                    </div>
+                    <div class="social-list">
+                        <div class="social-row">
+                            <span>Friends</span>
+                            <span class="social-val" id="friendCountDisplay">0</span>
+                        </div>
+                        <div class="social-row">
+                            <span>Following</span>
+                            <span class="social-val">124</span>
+                        </div>
+                        <div class="social-row">
+                            <span>Followers</span>
+                            <span class="social-val">8.2k</span>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top:0.5rem; width:100%;">Invite Friends</button>
+                    </div>
+                </div>
+
+                <!-- 8. Quick Settings -->
+                <div class="bento-item">
+                    <div class="settings-grid-buttons">
+                        <button class="setting-tile" id="openSettingsBtn">
+                            <i class="ph ph-gear"></i>
+                            <span>Settings</span>
+                        </button>
+                        <button class="setting-tile" id="logoutTileBtn">
+                            <i class="ph ph-sign-out"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="scripts/navbar.js"></script>
+    <script type="module" src="scripts/profile.js"></script>
+</body>
+
+</html>

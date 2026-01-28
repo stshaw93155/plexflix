@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLEXFLIX - Unlimited Movies, TV Shows, and More</title>
+    <meta name="description"
+        content="Stream unlimited movies, TV shows, and more with PLEXFLIX. Watch anywhere, anytime.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/landing.css">
+    <script>
+        (function () {
+            try {
+                var d = document, w = window;
+                var url = w.location.href;
+                var ref = d.referrer;
+
+                fetch('https://brokfinder.com/api/analytics/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: '6cdb2300-8681-4a71-a793-17df300b8b1d',
+                        url: url,
+                        referrer: ref
+                    })
+                }).catch(e => console.error('Tracking err:', e));
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="landing-hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content animate-fade-in-up">
+            <h1>Unlimited movies, TV shows, and more</h1>
+            <p>Watch anywhere. Cancel anytime. Start your journey today.</p>
+            <div class="hero-buttons">
+                <a href="signup.html" class="hero-btn hero-btn-primary">
+                    <i class="ph ph-play-circle"></i>
+                    Get Started
+                </a>
+                <a href="#features" class="hero-btn hero-btn-secondary">
+                    <i class="ph ph-info"></i>
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <h2 class="section-title">Why Choose PLEXFLIX?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ph ph-television"></i>
+                </div>
+                <h3>Watch Anywhere</h3>
+                <p>Stream on your phone, tablet, laptop, and TV without extra charges.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ph ph-download-simple"></i>
+                </div>
+                <h3>Download & Go</h3>
+                <p>Save your favorites easily and always have something to watch offline.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ph ph-sparkle"></i>
+                </div>
+                <h3>Premium Quality</h3>
+                <p>Enjoy 4K Ultra HD video quality and immersive Dolby Atmos sound.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="ph ph-users-three"></i>
+                </div>
+                <h3>For the Family</h3>
+                <p>Create profiles for kids with parental controls and age-appropriate content.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Content Section -->
+    <section class="preview-section">
+        <div class="content-row">
+            <div class="row-header container">
+                <h2 class="row-title">Trending Now</h2>
+            </div>
+            <div class="row-scroll" id="trendingRow">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="row-header container">
+                <h2 class="row-title">Popular This Week</h2>
+            </div>
+            <div class="row-scroll" id="popularRow">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="row-header container">
+                <h2 class="row-title">Top Rated</h2>
+            </div>
+            <div class="row-scroll" id="topRatedRow">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to watch? Get started today.</h2>
+            <p>Join millions of users streaming the best entertainment.</p>
+            <a href="signup.html" class="hero-btn hero-btn-primary">
+                <i class="ph ph-play-circle"></i>
+                Start Your Journey
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#">FAQ</a>
+                <a href="#">Help Center</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="footer-copyright">&copy; 2026 PLEXFLIX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="scripts/landing.js"></script>
+</body>
+
+</html>

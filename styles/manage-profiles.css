@@ -1,0 +1,161 @@
+/* Manage Profiles Page */
+body {
+    background: #141414;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.profiles-container {
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.profiles-title {
+    font-size: 3.5rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.profiles-grid {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    group: hover;
+    width: 150px;
+}
+
+.profile-avatar-wrapper {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.profile-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Hover Effect */
+.profile-card:hover .profile-avatar-wrapper {
+    border-color: white;
+    transform: scale(1.05);
+}
+
+.profile-card:hover .profile-name {
+    color: white;
+}
+
+.profile-name {
+    color: #808080;
+    font-size: 1.2rem;
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+/* Add Profile Button */
+.add-profile-btn {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 2px solid #808080;
+    /* Use border instead of bg */
+    border-radius: 8px;
+    /* Match avatar radius */
+    color: #808080;
+    font-size: 4rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.add-profile-btn:hover {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+/* Manage Profiles Button */
+.manage-btn {
+    background: transparent;
+    border: 1px solid #808080;
+    color: #808080;
+    padding: 0.5rem 1.5rem;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 2rem;
+}
+
+.manage-btn:hover {
+    color: white;
+    border-color: white;
+}
+
+/* Edit Overlay */
+.edit-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+}
+
+.manage-mode .edit-overlay {
+    opacity: 1;
+}
+
+.edit-icon {
+    font-size: 2rem;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    padding: 8px;
+}
+
+@media (max-width: 768px) {
+    .profiles-title {
+        font-size: 2.5rem;
+    }
+
+    .profile-avatar-wrapper {
+        width: 100px;
+        height: 100px;
+    }
+
+    .add-profile-btn {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-card {
+        width: 100px;
+    }
+}

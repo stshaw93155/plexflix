@@ -1,0 +1,189 @@
+/* Hover Card Styles */
+#hover-card-portal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Ensure it covers the full document height, not just viewport */
+    height: 100%;
+    min-height: 100vh;
+    pointer-events: none;
+    z-index: 99999;
+    /* High, but allows specific overlays (like nav arrows) to be higher */
+}
+
+.hover-card {
+    position: absolute;
+    width: 300px;
+    background-color: #141414;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    transform-origin: center center;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+    overflow: hidden;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.hover-card.visible {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+.hover-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: #202020;
+}
+
+.hover-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hover-card-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: black;
+}
+
+.hover-card-video.visible {
+    opacity: 1;
+}
+
+.hover-card-info {
+    padding: 1rem;
+    background-color: #141414;
+    position: relative;
+    /* Ensure it paints over */
+}
+
+.hover-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.hover-action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hover-action-btn:hover {
+    background-color: white;
+    color: black;
+    transform: scale(1.1);
+}
+
+.hover-action-btn.primary {
+    background-color: white;
+    color: black;
+    border-color: white;
+}
+
+.hover-action-btn.primary:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.hover-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.match-score {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.age-rating {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-size: 0.7rem;
+}
+
+.hover-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.hover-genres span:not(:last-child)::after {
+    content: "•";
+    margin-left: 4px;
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* Toast Notification Styles */
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.toast {
+    background-color: white;
+    color: black;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: slideUpFade 0.3s ease forwards;
+}
+
+.toast.error {
+    background-color: var(--error);
+    color: white;
+}
+
+.toast-icon {
+    font-size: 1.25rem;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
